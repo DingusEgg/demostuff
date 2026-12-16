@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeff Gregory | Animation Reel</title>
+<meta name="description" content="Animation demo reel and contact details for Jeff Gregory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Neutral gray surround, so the page doesn't tint how the reel's colors read. */
+  :root {
+    color-scheme: dark;
+    --bg: #1c1c1c;
+    --text: #ededed;
+    --muted: #a8a8a8;
+    --prev: #e0604c;  /* onion skin: previous frames */
+    --next: #4f9fd8;  /* onion skin: next frames */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 1.0625rem/1.5 "Bricolage Grotesque", system-ui, sans-serif;
+  }
+  /* Width is also limited by window height so the whole frame fits on screen. */
+  .page {
+    width: min(100% - 32px, 1280px, max(320px, (100vh - 250px) * 16 / 9));
+    margin: 0 auto;
+    padding: 32px 0 40px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 24px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-shadow: -4px 0 0 rgb(224 96 76 / .55), 4px 0 0 rgb(79 159 216 / .55);
+    animation: settle 900ms cubic-bezier(.2, .9, .25, 1) both;
+  }
+  @keyframes settle {
+    from { text-shadow: -36px 0 0 rgb(224 96 76 / .15), 36px 0 0 rgb(79 159 216 / .15); }
+  }
+  @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
+  .role { color: var(--muted); }
+  video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin-top: 24px;
+  }
+  a {
+    color: var(--text);
+    text-decoration-color: var(--prev);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  a:hover { text-decoration-color: var(--next); }
+  :focus-visible { outline: 2px solid var(--next); outline-offset: 4px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Jeff Gregory</h1>
+    <p class="role">Animator</p>
+  </header>
+
+  <main>
+    <video src="reel.mp4" poster="poster.jpg" controls playsinline preload="metadata" aria-label="Animation demo reel"></video>
+  </main>
+
+  <footer>
+    <a href="mailto:dingusegg@gmail.com">dingusegg@gmail.com</a>
+  </footer>
+</div>
+</body>
+</html>
